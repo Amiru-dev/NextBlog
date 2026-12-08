@@ -26,7 +26,8 @@ dist
 *.swo
 
 # Prisma
-prisma/migrations
+prisma/*.db
+prisma/*.db-journal
 
 # Documentation
 README.md

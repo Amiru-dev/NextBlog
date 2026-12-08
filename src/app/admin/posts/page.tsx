@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
+import { DeletePostButton } from "@/components/features/admin/DeletePostButton";
 
 export default async function PostsPage() {
   const session = await auth();
@@ -66,13 +67,24 @@ export default async function PostsPage() {
                     <span>{post._count.comments} comments</span>
                   </div>
                 </div>
-                <div className="ml-4 space-x-2">
+                <div className="ml-4 flex items-center gap-3 text-sm">
+                  {post.published ? (
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="text-blue-600 hover:underline"
+                    >
+                      View
+                    </Link>
+                  ) : (
+                    <span className="text-gray-400">Draft</span>
+                  )}
                   <Link
-                    href={`/blog/${post.slug}`}
+                    href={`/admin/posts/${post.id}/edit`}
                     className="text-blue-600 hover:underline"
                   >
-                    View
+                    Edit
                   </Link>
+                  <DeletePostButton postId={post.id} />
                 </div>
               </div>
             </div>

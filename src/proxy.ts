@@ -1,42 +1,37 @@
 import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
 import { auth } from "@/auth";
 
-// 1. Specify protected and public routes
 const protectedRoutes = ["/admin"];
-const publicRoutes = ["/", "/login", "/register", "/blog", "/pages"];
 
 export default auth((req) => {
   const { nextUrl } = req;
-  const isAuthenticated = !!req.auth;
   const path = nextUrl.pathname;
-
-  // 2. Check if the current route is protected or public
-  const isProtectedRoute = protectedRoutes.some((route) =>
-    path.startsWith(route)
+  const isProtectedRoute = protectedRoutes.some(
+    (route) => path === route || path.startsWith(`${route}/`)
   );
-  const isPublicRoute = publicRoutes.some((route) =>
-    path.startsWith(route)
-  );
+  const isAuthPage = path === "/login" || path === "/register";
 
-  // 3. Redirect unauthenticated users to login page
-  if (isProtectedRoute && !isAuthenticated) {
-    return NextResponse.redirect(new URL("/login", nextUrl));
+  if (isProtectedRoute) {
+    if (!req.auth) {
+      const loginUrl = new URL("/login", nextUrl);
+      loginUrl.searchParams.set("callbackUrl", path);
+      return NextResponse.redirect(loginUrl);
+    }
+
+    if (req.auth.user?.role !== "admin") {
+      return NextResponse.redirect(new URL("/blog", nextUrl));
+    }
   }
 
-  // 4. Redirect authenticated users away from login/register
-  if (
-    isPublicRoute &&
-    isAuthenticated &&
-    (path === "/login" || path === "/register")
-  ) {
-    return NextResponse.redirect(new URL("/admin", nextUrl));
+  // Redirect authenticated users away from login/register.
+  if (isAuthPage && req.auth) {
+    const destination = req.auth.user?.role === "admin" ? "/admin" : "/blog";
+    return NextResponse.redirect(new URL(destination, nextUrl));
   }
 
   return NextResponse.next();
 });
 
-// 5. Configure which routes the middleware should run on
 export const config = {
   matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],
 };

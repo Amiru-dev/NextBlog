@@ -75,7 +75,7 @@ nextblog/
 
 ### Prerequisites
 
-- Node.js 18+ installed
+- Node.js 20.9+ installed
 - MySQL database (or use Docker Compose)
 - npm or yarn package manager
 
@@ -188,7 +188,7 @@ docker run -p 3000:3000 -e DATABASE_URL="your-db-url" -e AUTH_SECRET="your-secre
 - **Login**: http://localhost:3000/login
 - **Register**: http://localhost:3000/register
 - **Admin Dashboard**: http://localhost:3000/admin (requires login)
-- **Pages Router Example**: http://localhost:3000/pages/home
+- **Pages Router Example**: http://localhost:3000/home
 
 ## 📝 Usage
 
@@ -276,7 +276,7 @@ npm run db:seed      # Seed database with sample data
 
 ### App Router vs Pages Router
 - **App Router**: Visit `/blog` to see modern routing
-- **Pages Router**: Visit `/pages/home` to see legacy routing
+- **Pages Router**: Visit `/home` to see legacy routing
 
 ### Server vs Client Components
 - **Server Components**: Blog list, individual posts (default)

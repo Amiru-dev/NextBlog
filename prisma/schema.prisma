@@ -22,7 +22,7 @@ model User {
 model Post {
   id          Int       @id @default(autoincrement())
   title       String
-  content     String
+  content     String    @db.Text
   slug        String    @unique
   published   Boolean   @default(false)
   authorId    Int
@@ -34,7 +34,7 @@ model Post {
 
 model Comment {
   id        Int      @id @default(autoincrement())
-  content   String
+  content   String   @db.Text
   postId    Int
   post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
   authorId  Int

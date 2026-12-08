@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 export default function RegisterPage() {
@@ -8,10 +9,12 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  const [isPending, setIsPending] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     setError("");
+    setIsPending(true);
 
     try {
       const response = await fetch("/api/auth/register", {
@@ -26,10 +29,12 @@ export default function RegisterPage() {
         const data = await response.json();
         setError(data.error || "Registration failed");
       }
-    } catch (err) {
+    } catch {
       setError("An error occurred");
+    } finally {
+      setIsPending(false);
     }
-  };
+  }
 
   if (success) {
     return (
@@ -37,7 +42,9 @@ export default function RegisterPage() {
         <div className="max-w-md w-full">
           <h1 className="text-3xl font-bold mb-6">Registration Successful</h1>
           <p className="mb-4">You can now log in with your credentials.</p>
-          <a href="/login" className="text-blue-600">Go to Login</a>
+          <Link href="/login" className="text-blue-600">
+            Go to Login
+          </Link>
         </div>
       </div>
     );
@@ -49,47 +56,65 @@ export default function RegisterPage() {
         <h1 className="text-3xl font-bold mb-6">Register</h1>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block mb-2">Name</label>
+            <label htmlFor="name" className="block mb-2">
+              Name
+            </label>
             <input
+              id="name"
               type="text"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(event) => setName(event.target.value)}
               className="w-full p-2 border rounded"
+              autoComplete="name"
+              maxLength={191}
               required
             />
           </div>
           <div>
-            <label className="block mb-2">Email</label>
+            <label htmlFor="email" className="block mb-2">
+              Email
+            </label>
             <input
+              id="email"
               type="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(event) => setEmail(event.target.value)}
               className="w-full p-2 border rounded"
+              autoComplete="email"
               required
             />
           </div>
           <div>
-            <label className="block mb-2">Password</label>
+            <label htmlFor="password" className="block mb-2">
+              Password
+            </label>
             <input
+              id="password"
               type="password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(event) => setPassword(event.target.value)}
               className="w-full p-2 border rounded"
+              autoComplete="new-password"
               required
-              minLength={6}
+              minLength={8}
+              maxLength={72}
             />
           </div>
           {error && <p className="text-red-500">{error}</p>}
           <button
             type="submit"
-            className="w-full p-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+            disabled={isPending}
+            className="w-full p-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50"
           >
-            Register
+            {isPending ? "Creating account..." : "Register"}
           </button>
         </form>
 
         <p className="mt-4">
-          Already have an account? <a href="/login" className="text-blue-600">Login</a>
+          Already have an account?{" "}
+          <Link href="/login" className="text-blue-600">
+            Login
+          </Link>
         </p>
       </div>
     </div>

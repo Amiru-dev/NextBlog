@@ -1,47 +1,37 @@
 # Stage 1: Build
-FROM node:23-alpine AS builder
+FROM node:22-alpine AS builder
 
-# Set working directory
+RUN apk add --no-cache openssl
 WORKDIR /app
 
-# Copy package files
+# Copy the schema before installing so Prisma's postinstall can generate the client.
 COPY package*.json ./
-
-# Install dependencies
+COPY prisma ./prisma
 RUN npm ci
 
-# Copy source code
 COPY . .
-
-# Generate Prisma Client
 RUN npx prisma generate
-
-# Build Next.js app
 RUN npm run build
 
 # Stage 2: Production runner
-FROM node:23-alpine AS runner
+FROM node:22-alpine AS runner
 
-# Set working directory
+RUN apk add --no-cache openssl
 WORKDIR /app
 
-# Set environment to production
 ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
 
-# Copy necessary files from builder
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/public ./public
+COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/package*.json ./
+COPY docker-entrypoint.sh ./
 
-# Install only production dependencies
-RUN npm ci --omit=dev
+# npm ci runs the Prisma postinstall, which now has the schema available.
+RUN npm ci --omit=dev && npx prisma generate && chmod +x docker-entrypoint.sh
 
-# Generate Prisma Client in production
-RUN npx prisma generate
-
-# Expose port 3000
 EXPOSE 3000
 
-# Start Next.js server
-CMD ["node", "server.js"]
+CMD ["./docker-entrypoint.sh"]

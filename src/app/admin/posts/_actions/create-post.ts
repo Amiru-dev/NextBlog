@@ -1,38 +1,46 @@
 "use server";
 
-import { auth } from "@/auth";
-import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/authz";
+import { uniquePostSlug } from "@/lib/posts";
 
 export async function createPost(formData: FormData) {
-  const session = await auth();
-  if (!session?.user) {
-    throw new Error("Unauthorized");
-  }
+  const session = await requireAdmin();
 
-  const title = formData.get("title") as string;
-  const content = formData.get("content") as string;
+  const title = String(formData.get("title") ?? "").trim();
+  const content = String(formData.get("content") ?? "").trim();
   const published = formData.get("published") === "true";
 
-  // Generate slug from title
-  const slug = title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
+  if (!title) {
+    throw new Error("Title is required");
+  }
 
-  const post = await prisma.post.create({
+  if (!content) {
+    throw new Error("Content is required");
+  }
+
+  const authorId = Number(session.user.id);
+  if (!Number.isInteger(authorId) || authorId <= 0) {
+    throw new Error("Invalid session");
+  }
+
+  const slug = await uniquePostSlug(title);
+
+  await prisma.post.create({
     data: {
       title,
       content,
       slug,
       published,
-      authorId: parseInt(session.user.id),
+      authorId,
     },
   });
 
+  revalidatePath("/admin");
   revalidatePath("/admin/posts");
   revalidatePath("/blog");
 
-  return post;
+  redirect("/admin/posts");
 }

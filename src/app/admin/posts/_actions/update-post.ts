@@ -1,21 +1,41 @@
 "use server";
 
-import { auth } from "@/auth";
-import { prisma } from "@/lib/prisma";
+import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/authz";
 
 export async function updatePost(id: number, formData: FormData) {
-  const session = await auth();
-  if (!session?.user) {
-    throw new Error("Unauthorized");
+  await requireAdmin();
+
+  const postId = Number(id);
+  if (!Number.isInteger(postId) || postId <= 0) {
+    throw new Error("Invalid post id");
   }
 
-  const title = formData.get("title") as string;
-  const content = formData.get("content") as string;
+  const title = String(formData.get("title") ?? "").trim();
+  const content = String(formData.get("content") ?? "").trim();
   const published = formData.get("published") === "true";
 
-  const post = await prisma.post.update({
-    where: { id },
+  if (!title) {
+    throw new Error("Title is required");
+  }
+
+  if (!content) {
+    throw new Error("Content is required");
+  }
+
+  const existing = await prisma.post.findUnique({
+    where: { id: postId },
+    select: { slug: true },
+  });
+
+  if (!existing) {
+    throw new Error("Post not found");
+  }
+
+  await prisma.post.update({
+    where: { id: postId },
     data: {
       title,
       content,
@@ -23,9 +43,10 @@ export async function updatePost(id: number, formData: FormData) {
     },
   });
 
+  revalidatePath("/admin");
   revalidatePath("/admin/posts");
   revalidatePath("/blog");
-  revalidatePath(`/blog/${post.slug}`);
+  revalidatePath(`/blog/${existing.slug}`);
 
-  return post;
+  redirect("/admin/posts");
 }

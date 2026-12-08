@@ -1,6 +1,8 @@
 // This page uses Static Generation (SSG)
 // It's pre-rendered at build time for optimal performance
 
+import Link from "next/link";
+
 export default function Home() {
   return (
     <main className="min-h-screen p-8">
@@ -46,18 +48,18 @@ export default function Home() {
         </div>
 
         <div className="mt-8 space-x-4">
-          <a
+          <Link
             href="/blog"
             className="inline-block px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
           >
             View Blog Posts
-          </a>
-          <a
-            href="/pages/home"
+          </Link>
+          <Link
+            href="/home"
             className="inline-block px-6 py-3 border rounded-lg hover:bg-gray-50 transition"
           >
             Pages Router Example
-          </a>
+          </Link>
         </div>
       </div>
     </main>

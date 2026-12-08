@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { auth } from "@/auth";
 
-export default function BlogLayout({
+export default async function BlogLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const session = await auth();
+
   return (
     <div className="min-h-screen">
       <header className="border-b p-4">
@@ -16,9 +19,21 @@ export default function BlogLayout({
             <Link href="/blog" className="hover:text-blue-600">
               Blog
             </Link>
-            <Link href="/login" className="hover:text-blue-600">
-              Login
-            </Link>
+            {session?.user ? (
+              session.user.role === "admin" ? (
+                <Link href="/admin" className="hover:text-blue-600">
+                  Admin
+                </Link>
+              ) : (
+                <span className="text-gray-500">
+                  {session.user.name || session.user.email || "Account"}
+                </span>
+              )
+            ) : (
+              <Link href="/login" className="hover:text-blue-600">
+                Login
+              </Link>
+            )}
           </nav>
         </div>
       </header>

@@ -1,20 +1,33 @@
-import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
-import { auth } from "../../../../../auth";
+import { revalidatePath } from "next/cache";
+import { auth } from "@/auth";
+import { prisma } from "@/lib/prisma";
 
-// GET /api/posts/[id] - Get a single post
-export async function GET(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
+type RouteContext = {
+  params: Promise<{ id: string }>;
+};
+
+function parseId(value: string): number | null {
+  const id = Number(value);
+  return Number.isInteger(id) && id > 0 ? id : null;
+}
+
+// GET /api/posts/[id] - Get a single post. Drafts require an admin session.
+export async function GET(_request: Request, { params }: RouteContext) {
   try {
+    const { id: rawId } = await params;
+    const id = parseId(rawId);
+
+    if (!id) {
+      return NextResponse.json({ error: "Invalid post id" }, { status: 400 });
+    }
+
     const post = await prisma.post.findUnique({
-      where: { id: parseInt(params.id) },
+      where: { id },
       include: {
         author: {
           select: {
             name: true,
-            email: true,
           },
         },
         comments: {
@@ -33,8 +46,16 @@ export async function GET(
       return NextResponse.json({ error: "Post not found" }, { status: 404 });
     }
 
+    if (!post.published) {
+      const session = await auth();
+      if (session?.user.role !== "admin") {
+        // Don't reveal that a draft exists.
+        return NextResponse.json({ error: "Post not found" }, { status: 404 });
+      }
+    }
+
     return NextResponse.json(post);
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: "Failed to fetch post" },
       { status: 500 }
@@ -42,30 +63,72 @@ export async function GET(
   }
 }
 
-// PUT /api/posts/[id] - Update a post
-export async function PUT(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
+// PUT /api/posts/[id] - Update a post (admin only)
+export async function PUT(request: Request, { params }: RouteContext) {
   try {
     const session = await auth();
-    if (!session?.user) {
+    if (!session?.user?.id) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const { title, content, published } = await request.json();
+    if (session.user.role !== "admin") {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
+    const { id: rawId } = await params;
+    const id = parseId(rawId);
+
+    if (!id) {
+      return NextResponse.json({ error: "Invalid post id" }, { status: 400 });
+    }
+
+    const body = (await request.json().catch(() => null)) as Record<
+      string,
+      unknown
+    > | null;
+
+    const title = typeof body?.title === "string" ? body.title.trim() : "";
+    const content =
+      typeof body?.content === "string" ? body.content.trim() : "";
+
+    if (!title) {
+      return NextResponse.json({ error: "Title is required" }, { status: 400 });
+    }
+
+    if (!content) {
+      return NextResponse.json(
+        { error: "Content is required" },
+        { status: 400 }
+      );
+    }
+
+    const existing = await prisma.post.findUnique({
+      where: { id },
+      select: { slug: true },
+    });
+
+    if (!existing) {
+      return NextResponse.json({ error: "Post not found" }, { status: 404 });
+    }
 
     const post = await prisma.post.update({
-      where: { id: parseInt(params.id) },
+      where: { id },
       data: {
         title,
         content,
-        published,
+        ...(typeof body?.published === "boolean"
+          ? { published: body.published }
+          : {}),
       },
     });
 
+    revalidatePath("/admin");
+    revalidatePath("/admin/posts");
+    revalidatePath("/blog");
+    revalidatePath(`/blog/${existing.slug}`);
+
     return NextResponse.json(post);
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: "Failed to update post" },
       { status: 500 }
@@ -73,23 +136,45 @@ export async function PUT(
   }
 }
 
-// DELETE /api/posts/[id] - Delete a post
-export async function DELETE(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
+// DELETE /api/posts/[id] - Delete a post (admin only)
+export async function DELETE(_request: Request, { params }: RouteContext) {
   try {
     const session = await auth();
-    if (!session?.user) {
+    if (!session?.user?.id) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    await prisma.post.delete({
-      where: { id: parseInt(params.id) },
+    if (session.user.role !== "admin") {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
+    const { id: rawId } = await params;
+    const id = parseId(rawId);
+
+    if (!id) {
+      return NextResponse.json({ error: "Invalid post id" }, { status: 400 });
+    }
+
+    const post = await prisma.post.findUnique({
+      where: { id },
+      select: { slug: true },
     });
 
+    if (!post) {
+      return NextResponse.json({ error: "Post not found" }, { status: 404 });
+    }
+
+    await prisma.post.delete({
+      where: { id },
+    });
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/posts");
+    revalidatePath("/blog");
+    revalidatePath(`/blog/${post.slug}`);
+
     return NextResponse.json({ message: "Post deleted successfully" });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: "Failed to delete post" },
       { status: 500 }

@@ -21,14 +21,14 @@ export default function PagesHome() {
         </div>
 
         <div className="space-y-4">
-          <a href="/" className="block p-4 border rounded-lg hover:bg-gray-50">
+          <Link href="/" className="block p-4 border rounded-lg hover:bg-gray-50">
             <h3 className="font-semibold">Go to App Router Home</h3>
             <p className="text-gray-600">Main application with App Router</p>
-          </a>
-          <a href="/legacy/blog/test-post" className="block p-4 border rounded-lg hover:bg-gray-50">
+          </Link>
+          <Link href="/legacy/blog/test-post" className="block p-4 border rounded-lg hover:bg-gray-50">
             <h3 className="font-semibold">View Dynamic Route Example</h3>
             <p className="text-gray-600">Pages Router dynamic route: /legacy/blog/[slug]</p>
-          </a>
+          </Link>
         </div>
       </div>
     </div>

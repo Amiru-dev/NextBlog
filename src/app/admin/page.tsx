@@ -60,12 +60,22 @@ export default async function AdminDashboard() {
                   {post.published ? "Published" : "Draft"} • {post._count.comments} comments
                 </p>
               </div>
-              <div className="space-x-2">
+              <div className="flex items-center gap-3 text-sm">
+                {post.published ? (
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="text-blue-600 hover:underline"
+                  >
+                    View
+                  </Link>
+                ) : (
+                  <span className="text-gray-400">Draft</span>
+                )}
                 <Link
-                  href={`/blog/${post.slug}`}
+                  href={`/admin/posts/${post.id}/edit`}
                   className="text-blue-600 hover:underline"
                 >
-                  View
+                  Edit
                 </Link>
               </div>
             </div>

@@ -1,39 +1,5 @@
-import { auth } from "@/auth";
-import { redirect } from "next/navigation";
 import Link from "next/link";
-
-async function createPost(formData: FormData) {
-  "use server";
-
-  const session = await auth();
-  if (!session?.user) {
-    redirect("/login");
-  }
-
-  const title = formData.get("title") as string;
-  const content = formData.get("content") as string;
-  const published = formData.get("published") === "true";
-
-  // Generate slug from title
-  const slug = title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-
-  const { prisma } = await import("@/lib/prisma");
-
-  await prisma.post.create({
-    data: {
-      title,
-      content,
-      slug,
-      published,
-      authorId: parseInt(session.user.id),
-    },
-  });
-
-  redirect("/admin/posts");
-}
+import { createPost } from "../_actions/create-post";
 
 export default function NewPostPage() {
   return (
@@ -48,19 +14,26 @@ export default function NewPostPage() {
 
       <form action={createPost} className="space-y-6">
         <div>
-          <label className="block mb-2 font-semibold">Title</label>
+          <label htmlFor="title" className="block mb-2 font-semibold">
+            Title
+          </label>
           <input
+            id="title"
             type="text"
             name="title"
             required
+            maxLength={191}
             className="w-full p-3 border rounded-lg"
             placeholder="Enter post title"
           />
         </div>
 
         <div>
-          <label className="block mb-2 font-semibold">Content</label>
+          <label htmlFor="content" className="block mb-2 font-semibold">
+            Content
+          </label>
           <textarea
+            id="content"
             name="content"
             required
             rows={10}
