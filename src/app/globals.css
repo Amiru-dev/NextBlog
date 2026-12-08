@@ -8,7 +8,7 @@ html{color-scheme:dark}:root{--background:#080910;--foreground:#f1f0f6;--muted:#
 html{min-height:100%;scroll-behavior:smooth;scroll-padding-top:90px}
 body{min-height:100vh;margin:0;color:var(--foreground);background:radial-gradient(ellipse at 79% -15%,rgba(105,75,200,.17),transparent 38%),radial-gradient(ellipse at 0% 34%,rgba(41,104,113,.09),transparent 38%),var(--background);font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
 ::selection{color:white;background:#7654cf}
-.skip-link{position:fixed;top:10px;left:10px;z-index:100;transform:translateY(-160%);border-radius:8px;background:#c7b4ff;padding:12px 16px;color:#080910;font-size:14px;font-weight:650;transition:transform .15s}.skip-link:focus{transform:translateY(0)}
+.skip-link{position:fixed;top:10px;left:10px;z-index:100;transform:translateY(calc(-100% - 80px));opacity:0;pointer-events:none;border-radius:8px;background:#c7b4ff;padding:12px 16px;color:#080910;font-size:14px;font-weight:650;transition:transform .15s,opacity .15s}.skip-link:focus{transform:translateY(0);opacity:1;pointer-events:auto}
 a{color:inherit;text-decoration:none}
 button,input,textarea{font:inherit}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgba(167,139,250,.8);outline-offset:4px}
