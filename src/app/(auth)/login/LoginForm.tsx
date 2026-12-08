@@ -52,9 +52,13 @@ export function LoginForm({
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-8">
-      <div className="max-w-md w-full">
-        <h1 className="text-3xl font-bold mb-6">Login</h1>
+    <main style={{ display: "grid", minHeight: "calc(100vh - 145px)", placeItems: "center", padding: "48px 18px" }}>
+      <div style={{ width: "100%", maxWidth: 430 }}>
+        <Link href="/" className="brand-mark" style={{ marginBottom: 32 }}><span className="brand-icon" aria-hidden="true">✳</span><span>nocturne<span className="gradient-text">.</span></span></Link>
+        <section className="panel">
+        <div className="eyebrow"><span className="eyebrow-dot" /> Come on in</div>
+        <h1 className="section-heading" style={{ margin: "13px 0 7px", fontSize: 30 }}>Welcome back.</h1>
+        <p style={{ margin: "0 0 26px", color: "#a09faf", fontSize: 13 }}>Your next good read is waiting.</p>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label htmlFor="email" className="block mb-2">
@@ -62,10 +66,11 @@ export function LoginForm({
             </label>
             <input
               id="email"
+              name="email"
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="w-full p-2 border rounded"
+              className="field-input"
               autoComplete="email"
               required
             />
@@ -79,28 +84,30 @@ export function LoginForm({
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="w-full p-2 border rounded"
+              className="field-input"
               autoComplete="current-password"
               required
             />
           </div>
-          {error && <p className="text-red-500">{error}</p>}
+          {error && <p role="alert" style={{ color: "#fca5a5", fontSize: 13 }}>{error}</p>}
           <button
             type="submit"
             disabled={isPending}
-            className="w-full p-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50"
+            className="gradient-button"
+            style={{ width: "100%" }}
           >
             {isPending ? "Signing in..." : "Sign In"}
           </button>
         </form>
 
         {(providers.google || providers.github) && (
-          <div className="mt-4 space-y-2">
+          <div style={{ marginTop: 23, paddingTop: 20, borderTop: "1px solid var(--line)" }}>
             {providers.google && (
               <button
                 type="button"
                 onClick={() => signIn("google", { callbackUrl })}
-                className="w-full p-2 border rounded hover:bg-gray-50"
+                className="status-pill"
+                style={{ width: "100%", justifyContent: "center", padding: 12, background: "rgba(255,255,255,.025)", cursor: "pointer" }}
               >
                 Sign in with Google
               </button>
@@ -109,7 +116,8 @@ export function LoginForm({
               <button
                 type="button"
                 onClick={() => signIn("github", { callbackUrl })}
-                className="w-full p-2 border rounded hover:bg-gray-50"
+                className="status-pill"
+                style={{ width: "100%", justifyContent: "center", padding: 12, background: "rgba(255,255,255,.025)", cursor: "pointer" }}
               >
                 Sign in with GitHub
               </button>
@@ -117,13 +125,14 @@ export function LoginForm({
           </div>
         )}
 
-        <p className="mt-4">
+        <p style={{ margin: "22px 0 0", color: "#a09faf", fontSize: 12, textAlign: "center" }}>
           Don&apos;t have an account?{" "}
-          <Link href="/register" className="text-blue-600">
+          <Link href="/register" className="text-link" style={{ color: "#bba9ff" }}>
             Register
           </Link>
         </p>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }

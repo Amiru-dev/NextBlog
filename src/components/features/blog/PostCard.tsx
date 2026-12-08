@@ -18,16 +18,17 @@ export function PostCard({
   commentCount,
 }: PostCardProps) {
   return (
-    <article className="p-6 border rounded-lg">
-      <h2 className="text-2xl font-semibold mb-2">
-        <Link href={`/blog/${slug}`} className="hover:text-blue-600">
+    <article className="post-card">
+      <span className="eyebrow" style={{ marginBottom: 17, fontSize: 10 }}><span className="eyebrow-dot" style={{ width: 5, height: 5 }} /> FEATURED STORY</span>
+      <h2 style={{ margin: "0 0 11px", fontFamily: "Manrope,sans-serif", fontSize: 21, lineHeight: 1.45 }}>
+        <Link href={`/blog/${slug}`} className="text-link">
           {title}
         </Link>
       </h2>
-      <p className="text-gray-600 mb-4 line-clamp-2">{content}</p>
-      <div className="text-sm text-gray-500">
+      <p style={{ margin: "0 0 18px", color: "#a09faf", fontSize: 13, lineHeight: 1.8 }} className="line-clamp-3">{content}</p>
+      <div style={{ marginTop: "auto", paddingTop: 12, borderTop: "1px solid var(--line)", color: "#a09faf", fontSize: 11 }}>
         <span>By {authorName || "Anonymous"}</span>
-        <span className="mx-2">•</span>
+        <span className="mx-2" aria-hidden="true">·</span>
         <span>{commentCount} comments</span>
       </div>
     </article>

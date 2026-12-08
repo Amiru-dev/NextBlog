@@ -5,14 +5,15 @@ export default function NewPostPage() {
   return (
     <div>
       <div className="mb-6">
-        <Link href="/admin/posts" className="text-blue-600 hover:underline">
-          ← Back to Posts
+        <Link href="/admin/posts" className="text-link" style={{ color: "#bba9ff" }}>
+          ← Back to stories
         </Link>
       </div>
 
-      <h1 className="text-4xl font-bold mb-6">Create New Post</h1>
+      <div className="eyebrow"><span className="eyebrow-dot" /> Your editorial studio</div>
+      <h1 className="section-heading" style={{ margin: "14px 0 27px", fontSize: "clamp(30px,6vw,43px)" }}>Create a new story</h1>
 
-      <form action={createPost} className="space-y-6">
+      <form action={createPost} className="panel space-y-6">
         <div>
           <label htmlFor="title" className="block mb-2 font-semibold">
             Title
@@ -23,7 +24,7 @@ export default function NewPostPage() {
             name="title"
             required
             maxLength={191}
-            className="w-full p-3 border rounded-lg"
+            className="field-input"
             placeholder="Enter post title"
           />
         </div>
@@ -37,7 +38,7 @@ export default function NewPostPage() {
             name="content"
             required
             rows={10}
-            className="w-full p-3 border rounded-lg"
+            className="field-input"
             placeholder="Write your post content..."
           />
         </div>
@@ -58,13 +59,13 @@ export default function NewPostPage() {
         <div className="flex space-x-4">
           <button
             type="submit"
-            className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+            className="gradient-button"
           >
             Create Post
           </button>
           <Link
             href="/admin/posts"
-            className="px-6 py-3 border rounded-lg hover:bg-gray-50"
+            className="status-pill text-link"
           >
             Cancel
           </Link>

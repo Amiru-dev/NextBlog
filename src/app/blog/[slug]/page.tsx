@@ -46,36 +46,29 @@ export default async function PostPage({
   }
 
   return (
-    <div>
-      <Link href="/blog" className="text-blue-600 hover:underline mb-4 inline-block">
-        ← Back to Blog
-      </Link>
+    <div style={{ maxWidth: 760, marginInline: "auto" }}>
+      <Link href="/blog" className="text-link" style={{ display: "inline-block", marginBottom: 27, color: "#bba9ff", fontSize: 12 }}>← Back to the journal</Link>
 
-      <article className="mt-6">
-        <h1 className="text-4xl font-bold mb-4">{post.title}</h1>
-        <div className="text-sm text-gray-500 mb-6">
-          <span>By {post.author.name || "Anonymous"}</span>
-          <span className="mx-2">•</span>
-          <span>{new Date(post.createdAt).toLocaleDateString()}</span>
+      <article>
+        <div className="eyebrow"><span className="eyebrow-dot" /> A story from the journal</div>
+        <h1 className="hero-title" style={{ marginTop: 20, marginBottom: 22, fontSize: "clamp(37px,7vw,64px)", lineHeight: 1.12, letterSpacing: "-.055em" }}>{post.title}</h1>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 9, alignItems: "center", marginBottom: 38, color: "#aaa9b7", fontSize: 12 }}><span>By {post.author.name || "Anonymous"}</span><span aria-hidden="true" style={{ color: "#646373" }}>·</span><time dateTime={post.createdAt.toISOString()}>{new Intl.DateTimeFormat("en", { dateStyle: "long" }).format(post.createdAt)}</time><span aria-hidden="true" style={{ color: "#646373" }}>·</span><span>{post.comments.length} {post.comments.length === 1 ? "response" : "responses"}</span></div>
+
+        <div className="prose-content" style={{ marginBottom: 60 }}>
+          {post.content.split(/\n{2,}/).map((paragraph, i) => <p key={i} style={{ whiteSpace: "pre-wrap" }}>{paragraph}</p>)}
         </div>
 
-        <div className="max-w-none mb-8">
-          <p className="whitespace-pre-wrap">{post.content}</p>
-        </div>
-
-        <section className="border-t pt-8">
-          <h2 className="text-2xl font-semibold mb-4">
-            Comments ({post.comments.length})
-          </h2>
-
+        <section style={{ borderTop: "1px solid var(--line)", paddingTop: 30 }}>
+          <div className="eyebrow" style={{ marginBottom: 10 }}><span className="eyebrow-dot" /> The conversation</div>
+          <h2 className="section-heading" style={{ margin: "0 0 23px" }}>Responses <span style={{ color: "#9291a1", fontSize: 15, fontWeight: 450 }}>({post.comments.length})</span></h2>
           {session?.user ? (
             <div className="mb-8">
-              <h3 className="font-semibold mb-2">Leave a comment</h3>
+              <h3 style={{ margin: "0 0 10px", fontSize: 13, fontWeight: 600 }}>Add your perspective</h3>
               <CommentForm postId={post.id} />
             </div>
           ) : (
-            <p className="mb-8 text-gray-600">
-              <Link href="/login" className="text-blue-600 hover:underline">
+            <p style={{ marginBottom: 24, color: "#aaa9b7", fontSize: 13 }}>
+              <Link href="/login" className="text-link" style={{ color: "#bba9ff" }}>
                 Log in
               </Link>{" "}
               to leave a comment.
@@ -83,18 +76,16 @@ export default async function PostPage({
           )}
 
           {post.comments.length === 0 ? (
-            <p className="text-gray-600">No comments yet.</p>
+            <p style={{ color: "#9695a5", fontSize: 13 }}>No responses yet. Start the conversation.</p>
           ) : (
             <div className="space-y-4">
               {post.comments.map((comment) => (
-                <div key={comment.id} className="p-4 bg-gray-50 rounded">
-                  <div className="font-semibold mb-1">
+                <div key={comment.id} className="panel" style={{ padding: 19 }}>
+                  <div style={{ marginBottom: 5, fontSize: 13, fontWeight: 600 }}>
                     {comment.author.name || "Anonymous"}
                   </div>
-                  <div className="text-sm text-gray-500 mb-2">
-                    {new Date(comment.createdAt).toLocaleString()}
-                  </div>
-                  <p>{comment.content}</p>
+                  <time dateTime={comment.createdAt.toISOString()} style={{ color: "#818090", fontSize: 11 }}>{new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" }).format(comment.createdAt)}</time>
+                  <p style={{ margin: "11px 0 0", color: "#c5c4cf", fontSize: 13, lineHeight: 1.8, overflowWrap: "anywhere", whiteSpace: "pre-wrap" }}>{comment.content}</p>
                 </div>
               ))}
             </div>

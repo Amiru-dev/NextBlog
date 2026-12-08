@@ -7,9 +7,9 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 export function Input({ label, className = "", ...props }: InputProps) {
   return (
     <div className="space-y-2">
-      {label && <label className="block font-semibold">{label}</label>}
+      {label && <label htmlFor={props.id || props.name} className="block font-semibold">{label}</label>}
       <input
-        className={`w-full p-2 border rounded ${className}`}
+        className={`field-input ${className}`}
         {...props}
       />
     </div>

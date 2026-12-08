@@ -38,22 +38,17 @@ export default function RegisterPage() {
 
   if (success) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-8">
-        <div className="max-w-md w-full">
-          <h1 className="text-3xl font-bold mb-6">Registration Successful</h1>
-          <p className="mb-4">You can now log in with your credentials.</p>
-          <Link href="/login" className="text-blue-600">
-            Go to Login
-          </Link>
-        </div>
-      </div>
+      <main style={{ display: "grid", minHeight: "100vh", placeItems: "center", padding: 20 }}><section className="panel" style={{ width: "100%", maxWidth: 430 }}><div className="eyebrow"><span className="eyebrow-dot" /> You&apos;re in</div><h1 className="section-heading" style={{ margin: "15px 0 10px" }}>Welcome to the community.</h1><p style={{ color: "#a09faf", fontSize: 13 }}>Your account is ready. Find a comfortable corner and settle into a good story.</p><Link className="gradient-button" style={{ marginTop: 11 }} href="/login">Continue to sign in <span aria-hidden="true">→</span></Link></section></main>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-8">
-      <div className="max-w-md w-full">
-        <h1 className="text-3xl font-bold mb-6">Register</h1>
+    <main style={{ display: "grid", minHeight: "calc(100vh - 20px)", placeItems: "center", padding: "40px 18px" }}>
+      <section className="panel" style={{ width: "100%", maxWidth: 430 }}>
+        <Link href="/" className="brand-mark" style={{ marginBottom: 28 }}><span className="brand-icon" aria-hidden="true">✳</span><span>nocturne<span className="gradient-text">.</span></span></Link>
+        <div className="eyebrow"><span className="eyebrow-dot" /> Pull up a chair</div>
+        <h1 className="section-heading" style={{ margin: "13px 0 7px", fontSize: 30 }}>Find your community.</h1>
+        <p style={{ margin: "0 0 25px", color: "#a09faf", fontSize: 13 }}>A good story reads even better shared.</p>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label htmlFor="name" className="block mb-2">
@@ -61,10 +56,11 @@ export default function RegisterPage() {
             </label>
             <input
               id="name"
+              name="name"
               type="text"
               value={name}
               onChange={(event) => setName(event.target.value)}
-              className="w-full p-2 border rounded"
+              className="field-input"
               autoComplete="name"
               maxLength={191}
               required
@@ -76,10 +72,11 @@ export default function RegisterPage() {
             </label>
             <input
               id="email"
+              name="email"
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="w-full p-2 border rounded"
+              className="field-input"
               autoComplete="email"
               required
             />
@@ -90,33 +87,35 @@ export default function RegisterPage() {
             </label>
             <input
               id="password"
+              name="password"
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="w-full p-2 border rounded"
+              className="field-input"
               autoComplete="new-password"
               required
               minLength={8}
               maxLength={72}
             />
           </div>
-          {error && <p className="text-red-500">{error}</p>}
+          {error && <p role="alert" style={{ color: "#fca5a5", fontSize: 13 }}>{error}</p>}
           <button
             type="submit"
             disabled={isPending}
-            className="w-full p-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50"
+            className="gradient-button"
+            style={{ width: "100%" }}
           >
             {isPending ? "Creating account..." : "Register"}
           </button>
         </form>
 
-        <p className="mt-4">
+        <p style={{ margin: "22px 0 0", color: "#a09faf", fontSize: 12, textAlign: "center" }}>
           Already have an account?{" "}
-          <Link href="/login" className="text-blue-600">
+          <Link href="/login" className="text-link" style={{ color: "#bba9ff" }}>
             Login
           </Link>
         </p>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

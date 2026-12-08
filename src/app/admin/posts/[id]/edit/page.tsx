@@ -42,9 +42,10 @@ export default async function EditPostPage({
         </Link>
       </div>
 
-      <h1 className="text-4xl font-bold mb-6">Edit Post</h1>
+      <div className="eyebrow"><span className="eyebrow-dot" /> Your editorial studio</div>
+      <h1 className="section-heading" style={{ margin: "14px 0 27px", fontSize: "clamp(30px,6vw,43px)" }}>Refine your story</h1>
 
-      <form action={updatePost.bind(null, post.id)} className="space-y-6">
+      <form action={updatePost.bind(null, post.id)} className="panel space-y-6">
         <div>
           <label htmlFor="title" className="block mb-2 font-semibold">
             Title
@@ -56,7 +57,7 @@ export default async function EditPostPage({
             required
             maxLength={191}
             defaultValue={post.title}
-            className="w-full p-3 border rounded-lg"
+            className="field-input"
             placeholder="Enter post title"
           />
         </div>
@@ -71,7 +72,7 @@ export default async function EditPostPage({
             required
             rows={10}
             defaultValue={post.content}
-            className="w-full p-3 border rounded-lg"
+            className="field-input"
             placeholder="Write your post content..."
           />
         </div>
@@ -93,13 +94,13 @@ export default async function EditPostPage({
         <div className="flex space-x-4">
           <button
             type="submit"
-            className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+            className="gradient-button"
           >
             Save Changes
           </button>
           <Link
             href="/admin/posts"
-            className="px-6 py-3 border rounded-lg hover:bg-gray-50"
+            className="status-pill text-link"
           >
             Cancel
           </Link>

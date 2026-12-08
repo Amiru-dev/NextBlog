@@ -42,14 +42,15 @@ export function CommentForm({ postId }: { postId: number }) {
         maxLength={5000}
         rows={4}
         placeholder="Share your thoughts..."
-        className="w-full p-3 border rounded-lg"
+        aria-label="Write your comment"
+        className="field-input"
         disabled={isPending}
       />
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-sm" style={{ color: "#fca5a5" }}>{error}</p>}
       <button
         type="submit"
         disabled={isPending}
-        className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
+        className="gradient-button"
       >
         {isPending ? "Posting..." : "Post Comment"}
       </button>

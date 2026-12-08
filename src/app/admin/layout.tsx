@@ -18,21 +18,18 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen">
-      <header className="border-b p-4 bg-gray-50">
-        <div className="max-w-4xl mx-auto flex justify-between items-center">
-          <Link href="/" className="text-xl font-bold">
-            NextBlog Admin
-          </Link>
-          <nav className="space-x-4">
-            <Link href="/admin" className="hover:text-blue-600">
+    <div style={{ minHeight: "100vh" }}>
+      <header className="glass-header"><nav id="site-navigation" className="page-shell site-nav" aria-label="Admin navigation">
+          <Link href="/admin" className="brand-mark"><span className="brand-icon" aria-hidden="true">✳</span><span>nocturne <span className="gradient-text">/ studio</span></span></Link>
+          <div className="nav-links">
+            <Link href="/admin" className="text-link">
               Dashboard
             </Link>
-            <Link href="/admin/posts" className="hover:text-blue-600">
+            <Link href="/admin/posts" className="text-link">
               Posts
             </Link>
-            <Link href="/blog" className="hover:text-blue-600">
-              View Blog
+            <Link href="/blog" className="text-link">
+              View journal ↗
             </Link>
             {session?.user && (
               <form
@@ -41,15 +38,15 @@ export default async function AdminLayout({
                   await signOut({ redirectTo: "/login" });
                 }}
               >
-                <button className="text-red-600 hover:text-red-700">
+                <button className="text-link" style={{ border: 0, background: "none", padding: 0, color: "#d5a0ab", cursor: "pointer" }}>
                   Sign Out
                 </button>
               </form>
             )}
-          </nav>
-        </div>
+          </div>
+        </nav>
       </header>
-      <main className="max-w-4xl mx-auto p-8">{children}</main>
+      <main id="main-content" className="page-shell" style={{ paddingTop: 45, paddingBottom: 75 }}>{children}</main>
     </div>
   );
 }

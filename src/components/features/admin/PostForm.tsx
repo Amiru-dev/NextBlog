@@ -20,9 +20,11 @@ export function PostForm({ onSubmit, initialData }: PostFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="panel space-y-6">
       <Input
         label="Title"
+        id="title"
+        name="title"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         required
@@ -30,13 +32,14 @@ export function PostForm({ onSubmit, initialData }: PostFormProps) {
       />
 
       <div>
-        <label className="block mb-2 font-semibold">Content</label>
+        <label htmlFor="post-content" className="block mb-2 font-semibold">Content</label>
         <textarea
           value={content}
           onChange={(e) => setContent(e.target.value)}
           required
           rows={10}
-          className="w-full p-3 border rounded-lg"
+          id="post-content"
+          className="field-input"
           placeholder="Write your post content..."
         />
       </div>
