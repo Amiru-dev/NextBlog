@@ -204,17 +204,21 @@ docker run -p 3000:3000 -e DATABASE_URL="your-db-url" -e AUTH_SECRET="your-secre
 
 ![Post detail](./screenshots/post.png)
 
-### Authentication
+### Login
 
-| Login | Register |
-|-------|----------|
-| ![Login page](./screenshots/login.png) | ![Register page](./screenshots/register.png) |
+![Login page](./screenshots/login.png)
 
-### Admin studio
+### Register
 
-| Dashboard | Manage posts |
-|-----------|--------------|
-| ![Admin dashboard](./screenshots/admin.png) | ![Admin posts](./screenshots/admin-posts.png) |
+![Register page](./screenshots/register.png)
+
+### Admin dashboard
+
+![Admin dashboard](./screenshots/admin.png)
+
+### Admin posts
+
+![Admin posts](./screenshots/admin-posts.png)
 
 
 ## 📝 Usage
