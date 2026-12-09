@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { auth, signOut } from "@/auth";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 export async function Header() {
   const session = await auth();
@@ -17,6 +18,7 @@ export async function Header() {
               </form>
             </>
           ) : <Link href="/login">Sign in</Link>}
+          <ThemeToggle />
         </div>
       </nav>
     </header>

@@ -8,9 +8,14 @@ export const metadata: Metadata = {
   description: "Independent writing for curious minds. Honest perspectives, unexpected ideas, and stories with something to say.",
 };
 
+const themeInitScript = `(function(){try{var p=localStorage.getItem("theme");var d=p==="dark"||(p!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var t=d?"dark":"light";document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){}})();`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         <a href="#main-content" className="skip-link">Skip to content</a>
         <Header />
