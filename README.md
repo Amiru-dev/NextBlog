@@ -1,6 +1,6 @@
 # NextBlog - Full-Stack Next.js 16 Blog Platform
 
-A comprehensive blog platform showcasing all 11 Next.js features in a cohesive application. Built with Next.js 16, TypeScript, Tailwind CSS, NextAuth.js, Prisma, and MySQL.
+A comprehensive blog platform showcasing all 11 Next.js features in a cohesive application. Built with Next.js 16, TypeScript, Tailwind CSS, NextAuth.js, Prisma, and MySQL — wrapped in an **editorial cinema** design with a Three.js hero stage, WebGL film grain, and an Auto/Light/Dark theme system.
 
 ## 🚀 Features
 
@@ -18,11 +18,21 @@ A comprehensive blog platform showcasing all 11 Next.js features in a cohesive a
 10. ✅ **Authentication** - Login system with NextAuth.js (credentials + OAuth)
 11. ✅ **Deployment** - Docker + Vercel configuration
 
+### Editorial Cinema (design system):
+
+- 🎞️ **Three.js hero stage** - A live, pointer-reactive 3D projection plane with GLSL lighting, a floating film gate, and projector dust.
+- 🌾 **WebGL film grain** - A full-viewport, theme-aware shader rendering 24fps analog grain, soft vignette, and a projector glow that follows the cursor.
+- 🎬 **Motion choreography** - GSAP + Lenis smooth scrolling, opening-title reveals, stagger-on-scroll, and cross-dissolve route transitions.
+- 🌗 **Auto / Light / Dark themes** - System-aware, persisted in `localStorage`, zero flash on load, live OS sync, and cross-tab sync.
+- 🍿 **Screening mode** - 2.39:1 letterboxing and a film-title header on story pages.
+- ♿ **Graceful fallbacks** - `prefers-reduced-motion` stands down all motion/WebGL, and WebGL failures fall back to a static photograph.
+
 ## 🛠️ Tech Stack
 
 - **Framework**: Next.js 16
 - **Language**: TypeScript
-- **Styling**: Tailwind CSS v3
+- **Styling**: Tailwind CSS v3 + OKLCH CSS custom properties
+- **3D & Motion**: Three.js, GSAP (ScrollTrigger), Lenis
 - **Authentication**: NextAuth.js v5 (credentials + Google/GitHub OAuth)
 - **Database**: Prisma ORM v5 + MySQL
 - **Deployment**: Docker, Vercel
@@ -46,16 +56,17 @@ nextblog/
 │   │   ├── api/               # API Routes
 │   │   │   ├── auth/          # NextAuth endpoints
 │   │   │   └── posts/         # Posts API
-│   │   ├── layout.tsx         # Root layout
-│   │   └── page.tsx           # Home page (SSG)
+│   │   ├── layout.tsx         # Root layout (theme init + cinema shell)
+│   │   └── page.tsx           # Home page (SSR)
 │   ├── pages/                 # Pages Router (minimal examples)
 │   │   ├── home.tsx           # Pages Router home
 │   │   ├── legacy/            # Legacy routing examples
 │   │   ├── _app.tsx
 │   │   └── _document.tsx
 │   ├── components/            # Reusable components
+│   │   ├── cinema/            # WebGL backdrop, 3D hero stage, theme-aware motion
 │   │   ├── ui/                # Base UI components
-│   │   ├── layout/            # Layout components
+│   │   ├── layout/            # Header, Footer, ThemeToggle
 │   │   └── features/          # Feature-specific components
 │   ├── lib/                   # Utilities
 │   │   ├── prisma.ts          # Prisma Client
@@ -192,9 +203,13 @@ docker run -p 3000:3000 -e DATABASE_URL="your-db-url" -e AUTH_SECRET="your-secre
 
 ## 📸 Screenshots
 
-### Home
+### Home — Light
 
-![NextBlog home page](./screenshots/home.png)
+![NextBlog home page in light mode](./screenshots/home.png)
+
+### Home — Dark
+
+![NextBlog home page in dark mode with the interactive 3D stage](./screenshots/home-dark.png)
 
 ### Journal
 
@@ -203,6 +218,10 @@ docker run -p 3000:3000 -e DATABASE_URL="your-db-url" -e AUTH_SECRET="your-secre
 ### Post detail
 
 ![Post detail](./screenshots/post.png)
+
+### Screening mode
+
+![Post detail in dark screening mode with 2.39:1 letterboxing](./screenshots/screening.png)
 
 ### Login
 
@@ -222,6 +241,13 @@ docker run -p 3000:3000 -e DATABASE_URL="your-db-url" -e AUTH_SECRET="your-secre
 
 
 ## 📝 Usage
+
+### Themes & film presentation
+
+- Use the **Auto / Light / Dark** control in the header to cycle themes. **Auto** follows your OS preference live and stays in sync across open tabs.
+- The palette is applied by a small inline script before first paint, so reloading never flashes the wrong theme.
+- On any story page, press **Screening mode** to enter a 2.39:1 letterboxed presentation with a black film-title header. Press **Exit screening** to leave.
+- Every motion effect (film grain, reveals, smooth scroll, the 3D stage) automatically stands down when the system **Reduce motion** preference is enabled.
 
 ### Authentication
 
@@ -314,8 +340,8 @@ npm run db:seed      # Seed database with sample data
 - **Client Components**: Login, Register forms (with "use client")
 
 ### SSR vs SSG
-- **SSR**: Blog pages (`/blog`, `/blog/[slug]`) - fetched per request
-- **SSG**: Home page (`/`) - pre-rendered at build time
+- **SSR**: App Router pages (`/`, `/blog`, `/blog/[slug]`) - rendered per request
+- **SSG**: Pages Router demos (`/home`, `/legacy/blog/[slug]`) - pre-rendered at build time
 
 ### Middleware Protection
 - Try accessing `/admin` without logging in - redirects to `/login`
