@@ -15,10 +15,10 @@ export default async function LoginPage({
 
   const callbackUrl =
     rawCallbackUrl &&
-    rawCallbackUrl.startsWith("/") &&
-    !rawCallbackUrl.startsWith("//") &&
-    rawCallbackUrl !== "/login" &&
-    rawCallbackUrl !== "/register"
+      rawCallbackUrl.startsWith("/") &&
+      !rawCallbackUrl.startsWith("//") &&
+      rawCallbackUrl !== "/login" &&
+      rawCallbackUrl !== "/register"
       ? rawCallbackUrl
       : "/admin";
 

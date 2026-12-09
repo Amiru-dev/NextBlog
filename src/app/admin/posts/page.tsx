@@ -38,8 +38,8 @@ export default async function PostsPage() {
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-      <div className="eyebrow"><span className="eyebrow-dot" /> Your editorial studio</div>
-      <h1 className="section-heading" style={{ margin: "13px 0 26px", fontSize: "clamp(30px,6vw,42px)" }}>Manage stories</h1>
+        <div className="eyebrow"><span className="eyebrow-dot" /> Your editorial studio</div>
+        <h1 className="section-heading" style={{ margin: "13px 0 26px", fontSize: "clamp(30px,6vw,42px)" }}>Manage stories</h1>
         <Link
           href="/admin/posts/new"
           className="gradient-button"
