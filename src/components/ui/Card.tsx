@@ -6,9 +6,6 @@ interface CardProps {
 }
 
 export function Card({ children, className = "" }: CardProps) {
-  return (
-    <div className={`panel ${className}`}>
-      {children}
-    </div>
-  );
+  return <div className={`well ${className}`.trim()}>{children}</div>;
 }
+

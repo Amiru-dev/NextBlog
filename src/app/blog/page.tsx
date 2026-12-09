@@ -2,13 +2,47 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
+const formatDate = new Intl.DateTimeFormat("en", { dateStyle: "long" });
 
 export default async function BlogPage() {
-  const posts = await prisma.post.findMany({ where: { published: true }, include: { author: { select: { name: true } }, _count: { select: { comments: true } } }, orderBy: { createdAt: "desc" } });
+  const posts = await prisma.post.findMany({
+    where: { published: true },
+    include: { author: { select: { name: true } }, _count: { select: { comments: true } } },
+    orderBy: { createdAt: "desc" },
+  });
+
   return (
-    <div>
-      <div style={{ marginBottom: 42 }}><div className="eyebrow"><span className="eyebrow-dot" /> Your new reading ritual</div><h1 className="hero-title" style={{ marginTop: 16, marginBottom: 15, fontSize: "clamp(40px,7vw,65px)" }}>The <span className="gradient-text">journal.</span></h1><p className="hero-description" style={{ maxWidth: 500, margin: 0, fontSize: 14 }}>Independent perspectives for curious people. Settle in, find a story, and stay a little while.</p></div>
-      {posts.length === 0 ? <div className="panel"><div aria-hidden="true" style={{ marginBottom: 14, color: "#bba9ff", fontSize: 25 }}>✳</div><h2 style={{ margin: "0 0 8px", fontFamily: "Manrope,sans-serif", fontSize: 20 }}>A blank page, full of possibility.</h2><p style={{ margin: 0, color: "#a09faf", fontSize: 13, lineHeight: 1.8 }}>No stories published just yet. Check back soon — the good stuff is on its way.</p></div> : <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))", gap: 16 }}>{posts.map((post, i) => <article key={post.id} className="post-card"><div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 24 }}><span className="eyebrow" style={{ fontSize: 9, letterSpacing: 1.1 }}><span className="eyebrow-dot" style={{ width: 5, height: 5 }} /> JOURNAL · {String(i + 1).padStart(2, "0")}</span><span style={{ color: "#858595", fontSize: 11 }}>{new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(post.createdAt)}</span></div><h2 style={{ margin: "0 0 12px", fontFamily: "Manrope,sans-serif", fontSize: 19, fontWeight: 650, letterSpacing: "-.5px", lineHeight: 1.45 }}><Link href={`/blog/${post.slug}`} className="text-link">{post.title}</Link></h2><p style={{ display: "-webkit-box", overflow: "hidden", WebkitBoxOrient: "vertical", WebkitLineClamp: 3, margin: "0 0 20px", color: "#a09faf", fontSize: 13, lineHeight: 1.85 }}>{post.content}</p><div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginTop: "auto", paddingTop: 13, borderTop: "1px solid var(--line)", color: "#a09faf", fontSize: 11 }}><span>By {post.author.name || "Anonymous"}</span><span>{post._count.comments} {post._count.comments === 1 ? "response" : "responses"} <span aria-hidden="true">→</span></span></div></article>)}</div>}
+    <div className="container" style={{ paddingTop: "var(--space-3xl)", paddingBottom: "var(--space-4xl)" }}>
+      <header className="opens" style={{ marginBottom: "var(--space-2xl)" }}>
+        <h1 style={{ fontSize: "var(--text-display-s)" }}>The journal</h1>
+        <p className="standfirst" style={{ marginTop: "var(--space-lg)" }}>
+          Independent perspectives for curious people. Choose a story and settle in.
+        </p>
+      </header>
+      {posts.length === 0 ? (
+        <section className="well" aria-labelledby="empty-journal">
+          <h2 id="empty-journal" style={{ fontSize: "var(--text-title)" }}>The first page is still blank.</h2>
+          <p style={{ marginTop: "var(--space-sm)" }}>No stories have been published yet. Check back for new writing.</p>
+        </section>
+      ) : (
+        <div style={{ borderTop: "1px solid var(--color-rule)" }}>
+          {posts.map((post) => (
+            <article key={post.id} className="post-row">
+              <div className="post-row-main">
+                <h2 style={{ fontSize: "var(--text-title)" }}><Link href={`/blog/${post.slug}`} style={{ textDecorationColor: "transparent" }}>{post.title}</Link></h2>
+                <p style={{ marginTop: "var(--space-sm)" }}>{post.content.slice(0, 260)}{post.content.length > 260 ? "…" : ""}</p>
+              </div>
+              <div className="post-row-side">
+                <time dateTime={post.createdAt.toISOString()} style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-sm)", color: "var(--color-ink)" }}>{formatDate.format(post.createdAt)}</time>
+                <span style={{ color: "var(--color-muted)", fontSize: "var(--text-sm)" }}>
+                  {post.author.name || "Anonymous"}, {post._count.comments} {post._count.comments === 1 ? "response" : "responses"}
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
+

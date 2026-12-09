@@ -4,108 +4,45 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { updatePost } from "../../_actions/update-post";
 
-export default async function EditPostPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default async function EditPostPage({ params }: { params: Promise<{ id: string }> }) {
   const session = await auth();
-
-  if (!session?.user) {
-    redirect("/login");
-  }
-
-  if (session.user.role !== "admin") {
-    redirect("/blog");
-  }
+  if (!session?.user) redirect("/login");
+  if (session.user.role !== "admin") redirect("/blog");
 
   const { id: rawId } = await params;
   const id = Number(rawId);
+  if (!Number.isInteger(id) || id <= 0) notFound();
 
-  if (!Number.isInteger(id) || id <= 0) {
-    notFound();
-  }
-
-  const post = await prisma.post.findUnique({
-    where: { id },
-  });
-
-  if (!post) {
-    notFound();
-  }
+  const post = await prisma.post.findUnique({ where: { id } });
+  if (!post) notFound();
 
   return (
     <div>
-      <div className="mb-6">
-        <Link href="/admin/posts" className="text-blue-600 hover:underline">
-          ← Back to Posts
-        </Link>
-      </div>
-
-      <div className="eyebrow"><span className="eyebrow-dot" /> Your editorial studio</div>
-      <h1 className="section-heading" style={{ margin: "14px 0 27px", fontSize: "clamp(30px,6vw,43px)" }}>Refine your story</h1>
-
-      <form action={updatePost.bind(null, post.id)} className="panel space-y-6">
-        <div>
-          <label htmlFor="title" className="block mb-2 font-semibold">
-            Title
-          </label>
-          <input
-            id="title"
-            type="text"
-            name="title"
-            required
-            maxLength={191}
-            defaultValue={post.title}
-            className="field-input"
-            placeholder="Enter post title"
-          />
+      <p style={{ marginBottom: "var(--space-lg)", font: "500 var(--text-sm)/1.6 var(--font-display)" }}>
+        <Link href="/admin/posts">Back to stories</Link>
+      </p>
+      <header className="opens" style={{ marginBottom: "var(--space-xl)" }}>
+        <h1 style={{ fontSize: "var(--text-section)" }}>Refine your story</h1>
+      </header>
+      <form action={updatePost.bind(null, post.id)} className="well" style={{ maxWidth: "48rem" }}>
+        <div style={{ marginBottom: "var(--space-lg)" }}>
+          <label htmlFor="title" className="field-label">Title</label>
+          <input id="title" name="title" type="text" required maxLength={191} defaultValue={post.title} className="field" placeholder="Enter post title" />
         </div>
-
-        <div>
-          <label htmlFor="content" className="block mb-2 font-semibold">
-            Content
-          </label>
-          <textarea
-            id="content"
-            name="content"
-            required
-            rows={10}
-            defaultValue={post.content}
-            className="field-input"
-            placeholder="Write your post content..."
-          />
+        <div style={{ marginBottom: "var(--space-lg)" }}>
+          <label htmlFor="content" className="field-label">Content</label>
+          <textarea id="content" name="content" required rows={10} defaultValue={post.content} className="field" placeholder="Write your post content..." />
         </div>
-
-        <div className="flex items-center space-x-2">
-          <input
-            type="checkbox"
-            name="published"
-            id="published"
-            value="true"
-            defaultChecked={post.published}
-            className="w-4 h-4"
-          />
-          <label htmlFor="published" className="font-semibold">
-            Publish immediately
-          </label>
+        <div style={{ display: "flex", alignItems: "center", gap: "var(--space-xs)", marginBottom: "var(--space-xl)" }}>
+          <input type="checkbox" name="published" id="published" value="true" defaultChecked={post.published} style={{ width: 16, height: 16, accentColor: "var(--color-accent)" }} />
+          <label htmlFor="published" className="field-label" style={{ marginBottom: 0 }}>Publish immediately</label>
         </div>
-
-        <div className="flex space-x-4">
-          <button
-            type="submit"
-            className="gradient-button"
-          >
-            Save Changes
-          </button>
-          <Link
-            href="/admin/posts"
-            className="status-pill text-link"
-          >
-            Cancel
-          </Link>
+        <div style={{ display: "flex", gap: "var(--space-sm)", flexWrap: "wrap" }}>
+          <button type="submit" className="btn">Save changes</button>
+          <Link href="/admin/posts" className="btn btn--quiet">Cancel</Link>
         </div>
       </form>
     </div>
   );
 }
+
