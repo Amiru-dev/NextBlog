@@ -12,7 +12,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body className="antialiased">
         <a href="#main-content" className="skip-link">Skip to content</a>
         <a href="#site-navigation" className="skip-link" style={{ top: 61 }}>Skip to navigation</a>
