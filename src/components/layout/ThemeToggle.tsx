@@ -51,8 +51,11 @@ function setPreference(next: ThemePreference) {
   } catch {
     // Ignore storage errors (e.g. private browsing)
   }
+  const root = document.documentElement;
+  root.classList.add("theme-switching");
   applyTheme(next);
   notify();
+  window.setTimeout(() => root.classList.remove("theme-switching"), 320);
 }
 
 function subscribe(callback: () => void) {

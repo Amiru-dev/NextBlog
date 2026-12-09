@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { CinemaProvider } from "@/components/cinema/CinemaProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,15 +13,17 @@ const themeInitScript = `(function(){try{var p=localStorage.getItem("theme");var
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
-        <a href="#main-content" className="skip-link">Skip to content</a>
-        <Header />
-        <main id="main-content">{children}</main>
-        <Footer />
+        <CinemaProvider>
+          <a href="#main-content" className="skip-link">Skip to content</a>
+          <Header />
+          <main id="main-content">{children}</main>
+          <Footer />
+        </CinemaProvider>
       </body>
     </html>
   );

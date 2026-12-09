@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { HeroStage3D } from "@/components/cinema/HeroStage3D";
 
 export const dynamic = "force-dynamic";
 
@@ -18,34 +19,24 @@ export default async function Home() {
       <section className="container" style={{ paddingTop: "var(--space-3xl)", paddingBottom: "var(--space-4xl)" }}>
         <div className="hero-grid" style={{ display: "grid", gridTemplateColumns: "minmax(0,5fr) minmax(0,7fr)", gap: "var(--space-3xl)", alignItems: "center" }}>
           <div>
-            <h1 style={{ fontSize: "var(--text-display-s)", lineHeight: 1.02 }}>Ideas worth staying up for.</h1>
-            <p className="standfirst" style={{ marginTop: "var(--space-lg)" }}>
+            <h1 data-cinema="title" style={{ fontSize: "var(--text-display-s)", lineHeight: 1.02 }}>Ideas worth staying up for.</h1>
+            <p data-cinema="title" className="standfirst" style={{ marginTop: "var(--space-lg)" }}>
               Independent writing for curious minds. Honest perspectives, unexpected ideas, and stories with something to say.
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-sm)", marginTop: "var(--space-xl)" }}>
+            <div data-cinema="title" style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-sm)", marginTop: "var(--space-xl)" }}>
               <Link href="/blog" className="btn">Read the journal</Link>
               <Link href="/register" className="btn btn--quiet">Join the community</Link>
             </div>
           </div>
-          <div className="tilt-scene hero-visual">
-            <figure className="photo tilt" style={{ aspectRatio: "4 / 3", margin: 0 }}>
-              <img
-                src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1400&q=80"
-                alt="An open notebook and pen on a wooden desk in daylight"
-                width={1400}
-                height={1050}
-                loading="eager"
-                style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 45%" }}
-              />
-              <figcaption className="caption">A quiet desk, a fresh page.</figcaption>
-            </figure>
+          <div className="hero-visual" data-cinema="title">
+            <HeroStage3D />
           </div>
         </div>
       </section>
 
       <section style={{ background: "var(--color-paper-2)", borderTop: "1px solid var(--color-rule-2)" }}>
         <div className="container" style={{ paddingTop: "var(--space-3xl)", paddingBottom: "var(--space-3xl)" }}>
-          <div className="opens">
+          <div className="opens" data-cinema="reveal">
             <h2>Fresh from the journal</h2>
             <p className="standfirst" style={{ marginTop: "var(--space-md)", color: "var(--color-ink-2)" }}>
               Recent writing from NextBlog contributors.

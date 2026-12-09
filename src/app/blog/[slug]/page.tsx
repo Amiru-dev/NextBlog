@@ -3,6 +3,7 @@ import { auth } from "@/auth";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { CommentForm } from "@/components/features/blog/CommentForm";
+import { CinemaModeToggle } from "@/components/cinema/CinemaModeToggle";
 
 export const dynamic = "force-dynamic";
 
@@ -23,8 +24,11 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
   return (
     <article className="container" style={{ paddingTop: "var(--space-3xl)", paddingBottom: "var(--space-4xl)" }}>
-      <p style={{ marginBottom: "var(--space-xl)", font: "500 var(--text-sm)/1.6 var(--font-display)" }}><Link href="/blog">Back to the journal</Link></p>
-      <header className="opens" style={{ maxWidth: "76ch" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "var(--space-md)", marginBottom: "var(--space-xl)" }}>
+        <p style={{ font: "500 var(--text-sm)/1.6 var(--font-display)" }}><Link href="/blog">Back to the journal</Link></p>
+        <CinemaModeToggle />
+      </div>
+      <header className="opens" data-cinema="title" style={{ maxWidth: "76ch" }}>
         <h1 style={{ fontSize: "var(--text-display-s)" }}>{post.title}</h1>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-md)", alignItems: "center", marginTop: "var(--space-lg)", color: "var(--color-muted)", font: "500 var(--text-sm)/1.6 var(--font-display)" }}>
           <span>By {post.author.name || "Anonymous"}</span>

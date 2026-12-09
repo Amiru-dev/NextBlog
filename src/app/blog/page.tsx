@@ -13,7 +13,7 @@ export default async function BlogPage() {
 
   return (
     <div className="container" style={{ paddingTop: "var(--space-3xl)", paddingBottom: "var(--space-4xl)" }}>
-      <header className="opens" style={{ marginBottom: "var(--space-2xl)" }}>
+      <header className="opens" data-cinema="title" style={{ marginBottom: "var(--space-2xl)" }}>
         <h1 style={{ fontSize: "var(--text-display-s)" }}>The journal</h1>
         <p className="standfirst" style={{ marginTop: "var(--space-lg)" }}>
           Independent perspectives for curious people. Choose a story and settle in.
