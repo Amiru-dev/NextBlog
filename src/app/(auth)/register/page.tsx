@@ -45,7 +45,7 @@ export default function RegisterPage() {
   return (
     <main style={{ display: "grid", minHeight: "calc(100vh - 20px)", placeItems: "center", padding: "40px 18px" }}>
       <section className="panel" style={{ width: "100%", maxWidth: 430 }}>
-        <Link href="/" className="brand-mark" style={{ marginBottom: 28 }}><span className="brand-icon" aria-hidden="true">✳</span><span>nocturne<span className="gradient-text">.</span></span></Link>
+        <div style={{ marginBottom: 26 }}><Link href="/" className="brand-mark"><span className="brand-icon" aria-hidden="true">✳</span><span>NextBlog<span className="gradient-text">.</span></span></Link></div>
         <div className="eyebrow"><span className="eyebrow-dot" /> Pull up a chair</div>
         <h1 className="section-heading" style={{ margin: "13px 0 7px", fontSize: 30 }}>Find your community.</h1>
         <p style={{ margin: "0 0 25px", color: "#a09faf", fontSize: 13 }}>A good story reads even better shared.</p>

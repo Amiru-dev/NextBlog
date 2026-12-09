@@ -20,7 +20,7 @@ export default async function AdminLayout({
   return (
     <div style={{ minHeight: "100vh" }}>
       <header className="glass-header"><nav id="site-navigation" className="page-shell site-nav" aria-label="Admin navigation">
-        <Link href="/admin" className="brand-mark"><span className="brand-icon" aria-hidden="true">✳</span><span>nocturne <span className="gradient-text">/ studio</span></span></Link>
+        <Link href="/admin" className="brand-mark"><span className="brand-icon" aria-hidden="true">✳</span><span>NextBlog <span className="gradient-text">/ studio</span></span></Link>
         <div className="nav-links">
           <Link href="/admin" className="text-link">
             Dashboard

@@ -54,7 +54,7 @@ export function LoginForm({
   return (
     <main style={{ display: "grid", minHeight: "calc(100vh - 145px)", placeItems: "center", padding: "48px 18px" }}>
       <div style={{ width: "100%", maxWidth: 430 }}>
-        <Link href="/" className="brand-mark" style={{ marginBottom: 32 }}><span className="brand-icon" aria-hidden="true">✳</span><span>nocturne<span className="gradient-text">.</span></span></Link>
+        <Link href="/" className="brand-mark" style={{ marginBottom: 32 }}><span className="brand-icon" aria-hidden="true">✳</span><span>NextBlog<span className="gradient-text">.</span></span></Link>
         <section className="panel">
           <div className="eyebrow"><span className="eyebrow-dot" /> Come on in</div>
           <h1 className="section-heading" style={{ margin: "13px 0 7px", fontSize: 30 }}>Welcome back.</h1>

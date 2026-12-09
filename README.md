@@ -190,6 +190,33 @@ docker run -p 3000:3000 -e DATABASE_URL="your-db-url" -e AUTH_SECRET="your-secre
 - **Admin Dashboard**: http://localhost:3000/admin (requires login)
 - **Pages Router Example**: http://localhost:3000/home
 
+## 📸 Screenshots
+
+### Home
+
+![NextBlog home page](./screenshots/home.png)
+
+### Journal
+
+![Blog list](./screenshots/blog.png)
+
+### Post detail
+
+![Post detail](./screenshots/post.png)
+
+### Authentication
+
+| Login | Register |
+|-------|----------|
+| ![Login page](./screenshots/login.png) | ![Register page](./screenshots/register.png) |
+
+### Admin studio
+
+| Dashboard | Manage posts |
+|-----------|--------------|
+| ![Admin dashboard](./screenshots/admin.png) | ![Admin posts](./screenshots/admin-posts.png) |
+
+
 ## 📝 Usage
 
 ### Authentication

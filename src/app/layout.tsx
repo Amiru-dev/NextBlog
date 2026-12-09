@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Nocturne — Ideas worth staying up for",
+  title: "NextBlog — Ideas worth staying up for",
   description: "A quieter corner of the internet for curious minds. Honest perspectives, unexpected ideas, and stories with something to say.",
 };
 

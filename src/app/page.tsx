@@ -15,7 +15,7 @@ export default async function Home() {
     <>
       <header className="glass-header">
         <nav id="site-navigation" className="page-shell site-nav" aria-label="Main navigation">
-          <Link href="/" className="brand-mark" aria-label="Nocturne home"><span className="brand-icon" aria-hidden="true">✳</span><span>nocturne<span className="gradient-text">.</span></span></Link>
+          <Link href="/" className="brand-mark" aria-label="NextBlog home"><span className="brand-icon" aria-hidden="true">✳</span><span>NextBlog<span className="gradient-text">.</span></span></Link>
           <div className="nav-links"><Link href="/blog">Journal</Link><Link href="/login">Sign in</Link><Link href="/register" className="nav-cta">Join the community <span aria-hidden="true">↗</span></Link></div>
         </nav>
       </header>
@@ -33,7 +33,7 @@ export default async function Home() {
           {posts.length === 0 ? <div className="panel"><p style={{ margin: 0, color: "#aaa9b7", lineHeight: 1.8 }}>The journal is finding its voice. Come back soon for the first stories.</p></div> : <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,290px),1fr))", gap: 15 }}>{posts.map((post, i) => <article key={post.id} className="post-card"><div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 24 }}><span className="eyebrow" style={{ fontSize: 9, letterSpacing: 1.15 }}><span className="eyebrow-dot" style={{ width: 5, height: 5 }} /> Story No. {String(i + 1).padStart(2, "0")}</span><span style={{ color: "#858595", fontSize: 11 }}>{new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(post.createdAt)}</span></div><h3 style={{ margin: "0 0 11px", fontFamily: "Manrope,sans-serif", fontSize: 19, fontWeight: 650, letterSpacing: "-.5px", lineHeight: 1.45 }}><Link className="text-link" href={`/blog/${post.slug}`}>{post.title}</Link></h3><p style={{ display: "-webkit-box", overflow: "hidden", WebkitBoxOrient: "vertical", WebkitLineClamp: 2, margin: "0 0 20px", color: "#a09faf", fontSize: 13, lineHeight: 1.8 }}>{post.content}</p><div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginTop: "auto", paddingTop: 12, borderTop: "1px solid var(--line)", color: "#a09faf", fontSize: 11 }}><span>{post.author.name || "Anonymous"}</span><span>{post._count.comments} {post._count.comments === 1 ? "response" : "responses"}</span></div></article>)}</div>}
         </section>
       </main>
-      <footer className="footer-rule"><div className="page-shell" style={{ display: "flex", minHeight: 76, flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12, color: "#7e7d8e", fontSize: 11 }}><span>© 2026 nocturne. Made for the thoughtful ones.</span><Link className="text-link" href="/blog">Take a moment. Read something good. ↗</Link></div></footer>
+      <footer className="footer-rule"><div className="page-shell" style={{ display: "flex", minHeight: 76, flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12, color: "#7e7d8e", fontSize: 11 }}><span>© 2026 NextBlog. Made for the thoughtful ones.</span><Link className="text-link" href="/blog">Take a moment. Read something good. ↗</Link></div></footer>
     </>
   );
 }
