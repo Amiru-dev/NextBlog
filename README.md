@@ -203,13 +203,13 @@ docker run -p 3000:3000 -e DATABASE_URL="your-db-url" -e AUTH_SECRET="your-secre
 
 ## 📸 Screenshots
 
-### Home — Light
-
-![NextBlog home page in light mode](./screenshots/home.png)
-
 ### Home — Dark
 
 ![NextBlog home page in dark mode with the interactive 3D stage](./screenshots/home-dark.png)
+
+### Home — Light
+
+![NextBlog home page in light mode](./screenshots/home.png)
 
 ### Journal
 
